@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HotelSys - Hotel Management Solution</title>
+    <style>
+      /* Hero Section with Carousel */
+      .hero {
+        position: relative;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        color: white;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .carousel-container {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+      }
+
+      .carousel-slide {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 0.8s ease-in-out;
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.6);
+      }
+
+      .carousel-slide.active {
+        opacity: 1;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 0, 0, 0.4) 0%,
+          rgba(0, 0, 0, 0.2) 100%
+        );
+        z-index: 1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        max-width: 800px;
+        padding: 20px;
+        animation: slideUp 1s ease-out;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero h1 {
+        font-size: 56px;
+        font-weight: 800;
+        margin-bottom: 16px;
+        letter-spacing: -1px;
+      }
+
+      .hero .subtitle {
+        font-size: 24px;
+        font-weight: 500;
+        margin-bottom: 12px;
+        opacity: 0.95;
+      }
+
+      .hero .description {
+        font-size: 18px;
+        margin-bottom: 40px;
+        opacity: 0.9;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 14px 32px;
+        font-size: 16px;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-block;
+        text-align: center;
+        min-width: 140px;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #2563eb;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+      }
+
+      .btn-secondary {
+        background: white;
+        color: var(--primary);
+      }
+
+      .btn-secondary:hover {
+        background: #f3f4f6;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(255, 255, 255, 0.3);
+      }
+
+      .carousel-dots {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 12px;
+        z-index: 3;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+
+      .dot.active {
+        background: white;
+        transform: scale(1.3);
+      }
+
+      /* Features Section */
+      .features {
+        padding: 80px 40px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 40px;
+        font-weight: 800;
+        margin-bottom: 50px;
+        color: var(--dark);
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 28px;
+        margin-bottom: 40px;
+      }
+
+      .feature-card {
+        background: white;
+        padding: 36px;
+        border-radius: 12px;
+        border-left: 5px solid;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border: 1px solid var(--border);
+      }
+
+      .feature-card:nth-child(1) {
+        border-left-color: var(--primary);
+      }
+      .feature-card:nth-child(2) {
+        border-left-color: var(--secondary);
+      }
+      .feature-card:nth-child(3) {
+        border-left-color: var(--success);
+      }
+      .feature-card:nth-child(4) {
+        border-left-color: var(--warning);
+      }
+      .feature-card:nth-child(5) {
+        border-left-color: #ec4899;
+      }
+      .feature-card:nth-child(6) {
+        border-left-color: #06b6d4;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+      }
+
+      .feature-card h3 {
+        font-size: 22px;
+        margin-bottom: 12px;
+        color: var(--dark);
+        font-weight: 700;
+      }
+
+      .feature-card p {
+        color: var(--text-light);
+        line-height: 1.8;
+      }
+
+      /* CTA Section */
+      .cta-section {
+        background: url("/images/image1.jpg"),
+          linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+
+        padding: 80px 40px;
+        text-align: center;
+        color: white;
+        margin: 60px 40px;
+        border-radius: 16px;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta-section h2 {
+        font-size: 40px;
+        margin-bottom: 16px;
+        font-weight: 800;
+      }
+
+      .cta-section p {
+        font-size: 18px;
+        margin-bottom: 40px;
+        opacity: 0.95;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta-buttons {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .cta-btn {
+        padding: 14px 32px;
+        font-size: 16px;
+        font-weight: 600;
+        border: 2px solid white;
+        background: transparent;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-block;
+        min-width: 140px;
+      }
+
+      .cta-btn:hover {
+        background: white;
+        color: var(--primary);
+        transform: translateY(-2px);
+      }
+
+      /* Stats Section */
+      .stats {
+        padding: 80px 40px;
+        background: white;
+        margin: 40px;
+        border-radius: 16px;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 50px;
+        text-align: center;
+      }
+
+      .stat-item {
+        animation: slideUp 0.6s ease-out;
+      }
+
+      .stat-number {
+        font-size: 42px;
+        font-weight: 800;
+        margin-bottom: 12px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .stat-label {
+        color: var(--text-light);
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--dark);
+        color: white;
+        text-align: center;
+        padding: 40px;
+        font-size: 14px;
+      }
+
+      footer a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        text-decoration: underline;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 36px;
+        }
+
+        .hero .subtitle {
+          font-size: 18px;
+        }
+
+        .hero .description {
+          font-size: 16px;
+        }
+
+        .section-title {
+          font-size: 32px;
+        }
+
+        .hero-buttons,
+        .cta-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .btn,
+        .cta-btn {
+          min-width: 100%;
+        }
+
+        .features {
+          padding: 60px 20px;
+        }
+
+        .cta-section {
+          margin: 40px 20px;
+          padding: 60px 20px;
+        }
+
+        .stats {
+          margin: 40px 20px;
+          padding: 60px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Hero Section with Carousel -->
+    <section class="hero">
+      <div class="carousel-container" id="carousel">
+        <div
+          class="carousel-slide active"
+          style="background-image: url('/images/image1.jpg')"
+        ></div>
+        <div
+          class="carousel-slide"
+          style="background-image: url('/images/image2.jpg')"
+        ></div>
+        <div
+          class="carousel-slide"
+          style="background-image: url('/images/image3.jpg')"
+        ></div>
+        <div
+          class="carousel-slide"
+          style="background-image: url('/images/image1.jpg')"
+        ></div>
+      </div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <h1>HotelSys</h1>
+        <p class="subtitle">Your Complete Hotel Management Solution</p>
+        <p class="description">
+          Streamline operations, manage guests, rooms, and bookings with ease.
+          Boost efficiency and enhance guest satisfaction.
+        </p>
+        <div class="hero-buttons">
+          <a href="/auth/register" class="btn btn-primary">Get Started</a>
+          <a href="#features" class="btn btn-secondary">Learn More</a>
+        </div>
+      </div>
+
+      <div class="carousel-dots">
+        <span class="dot active" onclick="currentSlide(0)"></span>
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+      <h2 class="section-title">Key Features</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Guest Management</h3>
+          <p>
+            Easily manage guest information, contact details, and booking
+            history in one centralized system.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3>Room Management</h3>
+          <p>
+            Track room availability, types, and pricing. Monitor occupancy
+            status in real-time.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3>Booking System</h3>
+          <p>
+            Manage bookings efficiently with check-in/check-out dates and
+            automated calculations.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3>Dashboard</h3>
+          <p>
+            Get real-time insights into occupancy rates, revenue, and booking
+            metrics.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3>Fast & Reliable</h3>
+          <p>
+            Quick response times and reliable performance for seamless hotel
+            operations.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3>Secure & Safe</h3>
+          <p>
+            Your hotel data is protected with secure access controls and data
+            protection.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="cta">
+      <h2>Ready to Transform Your Hotel Operations?</h2>
+      <p>
+        Join over 1000+ hotels already using HotelSys to streamline their
+        management.
+      </p>
+      <div class="cta-buttons">
+        <a href="/dashboard" class="cta-btn">Go to Dashboard</a>
+        <a href="/signup" class="cta-btn">Sign Up Free</a>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+      <h2 class="section-title">Why Choose HotelSys?</h2>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Uptime Guarantee</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Support Available</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">1000+</div>
+          <div class="stat-label">Hotels Served</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">99%</div>
+          <div class="stat-label">User Satisfaction</div>
+        </div>
+      </div>
+    </section>
+    <!-- Gallery -->
+    <section class="gallery">
+      <h2 class="section-title">Gallery</h2>
+      <div class="grid-2">
+        <div class="gallery-card">
+          <img src="/images/image1.jpg" loading="lazy" alt="gallery-image" />
+          <div class="details">
+            <p>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+              Reiciendis quod et, a id cum, harum, nulla mollitia ullam
+              laboriosam laudantium nostrum porro blanditiis debitis qui illo
+              architecto minus. Sint, at?
+            </p>
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <img src="/images/image2.jpg" alt="gallery-image" />
+          <div class="details">
+            <p>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+              Reiciendis quod et, a id cum, harum, nulla mollitia ullam
+              laboriosam laudantium nostrum porro blanditiis debitis qui illo
+              architecto minus. Sint, at?
+            </p>
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <img src="/images/image3.jpg" alt="gallery-image" />
+          <div class="details">
+            <p>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+              Reiciendis quod et, a id cum, harum, nulla mollitia ullam
+              laboriosam laudantium nostrum porro blanditiis debitis qui illo
+              architecto minus. Sint, at?
+            </p>
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <img src="/images/image2.jpg" alt="gallery-image" />
+          <div class="details">
+            <p>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+              Reiciendis quod et, a id cum, harum, nulla mollitia ullam
+              laboriosam laudantium nostrum porro blanditiis debitis qui illo
+              architecto minus. Sint, at?
+            </p>
+          </div>
+        </div>
+      </div>
+      <span style="height: 100px"></span>
+    </section>
+    <!-- Testimonials -->
+
+    <section class="testimonials">
+      <div class="container">
+        <div class="section-hero" style="text-align: center; margin-top: 30px">
+          <h2 class="section-title" style="margin-bottom: 10px">
+            Testimonials
+          </h2>
+          <p style="margin-bottom: 10px">
+            What our clients say about their experiences
+          </p>
+          <div class="grid-2">
+            <!--  -->
+            <div class="testimonial-box">
+              <h3>
+                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quasi
+                repellendus at sapiente iure adipisci perferendis minima
+                quisquam ad vel eaque?
+              </h3>
+              <img src="/images/woman.jpg" alt="testimonial image" />
+              <p>Jane Doe</p>
+              <p>Guest</p>
+            </div>
+            <!-- / -->
+            <div class="testimonial-box">
+              <h3>
+                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quasi
+                repellendus at sapiente iure adipisci perferendis minima
+                quisquam ad vel eaque?
+              </h3>
+              <img src="/images/man.jpg" alt="testimonial image" />
+
+              <p>John Doe</p>
+              <p>Guest</p>
+            </div>
+            <!--  -->
+            <div class="testimonial-box">
+              <h3>
+                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quasi
+                repellendus at sapiente iure adipisci perferendis minima
+                quisquam ad vel eaque?
+              </h3>
+              <img src="/images/woman.jpg" alt="testimonial image" />
+
+              <p>Olivia McFinn</p>
+              <p>Guest</p>
+            </div>
+            <!--  -->
+            <div class="testimonial-box">
+              <h3>
+                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quasi
+                repellendus at sapiente iure adipisci perferendis minima
+                quisquam ad vel eaque?
+              </h3>
+              <img src="/images/man.jpg" alt="testimonial image" />
+
+              <p>Donald Bush</p>
+              <p>Guest</p>
+            </div>
+            <!--  -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      let currentIndex = 0;
+      const slides = document.querySelectorAll(".carousel-slide");
+      const dots = document.querySelectorAll(".dot");
+      const totalSlides = slides.length;
+
+      function showSlide(index) {
+        slides.forEach((slide) => slide.classList.remove("active"));
+        dots.forEach((dot) => dot.classList.remove("active"));
+
+        slides[index].classList.add("active");
+        dots[index].classList.add("active");
+      }
+
+      function currentSlide(index) {
+        currentIndex = index;
+        showSlide(currentIndex);
+      }
+
+      function nextSlide() {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        showSlide(currentIndex);
+      }
+
+      // Auto-rotate carousel every 5 seconds
+      setInterval(nextSlide, 5000);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,173 @@
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <h3>Dashboard</h3>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a
+      href="dashboard/admin"
+      class="sidebar-link <%= currentPage === 'dashboard' ? 'active' : '' %>"
+    >
+      <span class="icon">📊</span>
+      <span>Overview</span>
+    </a>
+
+    <a
+      href="/bookings"
+      class="sidebar-link <%= currentPage === 'bookings' ? 'active' : '' %>"
+    >
+      <span class="icon">📅</span>
+      <span>Bookings</span>
+    </a>
+
+    <a
+      href="/rooms"
+      class="sidebar-link <%= currentPage === 'rooms' ? 'active' : '' %>"
+    >
+      <span class="icon">🛏️</span>
+      <span>Rooms</span>
+    </a>
+
+    <a
+      href="/guests"
+      class="sidebar-link <%= currentPage === 'guests' ? 'active' : '' %>"
+    >
+      <span class="icon">👥</span>
+      <span>Guests</span>
+    </a>
+
+    <a
+      href="/analytics"
+      class="sidebar-link <%= currentPage === 'analytics' ? 'active' : '' %>"
+    >
+      <span class="icon">📈</span>
+      <span>Analytics</span>
+    </a>
+
+    <a
+      href="/calendar"
+      class="sidebar-link <%= currentPage === 'calendar' ? 'active' : '' %>"
+    >
+      <span class="icon">📆</span>
+      <span>Availability</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a href="/auth/profile" class="sidebar-link">
+      <span class="icon">⚙️</span>
+      <span>Settings</span>
+    </a>
+    <a href="/auth/logout" class="sidebar-link logout">
+      <span class="icon">🚪</span>
+      <span>Logout</span>
+    </a>
+  </div>
+</aside>
+
+<style>
+  .sidebar {
+    width: 280px;
+    background: linear-gradient(135deg, #1f2937, #111827);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 70px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 50;
+    overflow-y: auto;
+  }
+
+  .sidebar-header {
+    padding: 30px 20px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .sidebar-header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #60a5fa;
+  }
+
+  .sidebar-nav {
+    flex: 1;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+    font-weight: 500;
+  }
+
+  .sidebar-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-left-color: #60a5fa;
+  }
+
+  .sidebar-link.active {
+    background: rgba(96, 165, 250, 0.2);
+    color: #60a5fa;
+    border-left-color: #60a5fa;
+  }
+
+  .sidebar-link .icon {
+    font-size: 20px;
+    min-width: 24px;
+  }
+
+  .sidebar-footer {
+    padding: 20px 0;
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sidebar-link.logout {
+    color: #ef4444;
+    margin: 0 8px;
+    border-radius: 6px;
+  }
+
+  .sidebar-link.logout:hover {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .sidebar {
+      width: 70px;
+      top: 70px;
+    }
+
+    .sidebar-header h3 {
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .sidebar-link span:not(.icon) {
+      display: none;
+    }
+
+    .sidebar-link {
+      justify-content: center;
+      padding: 14px;
+    }
+  }
+</style>

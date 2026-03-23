@@ -1,0 +1,421 @@
+<section class="calendar-section">
+  <div class="calendar-container">
+    <!-- Header -->
+    <div class="calendar-header">
+      <h1>Room Availability Calendar</h1>
+      <p>View and manage room bookings by date</p>
+    </div>
+
+    <!-- Month Navigation -->
+    <div class="month-navigation">
+      <% const prevMonth = month === 1 ? 12 : month - 1; const prevYear = month
+      === 1 ? year - 1 : year; const nextMonth = month === 12 ? 1 : month + 1;
+      const nextYear = month === 12 ? year + 1 : year; %>
+
+      <a
+        href="/calendar?month=<%= prevMonth %>&year=<%= prevYear %>"
+        class="nav-btn"
+        >← Previous</a
+      >
+      <h2><%= monthName %></h2>
+      <a
+        href="/calendar?month=<%= nextMonth %>&year=<%= nextYear %>"
+        class="nav-btn"
+        >Next →</a
+      >
+    </div>
+
+    <!-- Room Stats -->
+    <div class="room-stats-grid">
+      <% roomStats.forEach(room => { %>
+      <div class="room-stat-card">
+        <h4>Room <%= room.room_number %></h4>
+        <p class="stat-value"><%= room.occupancy || 0 %>%</p>
+        <p class="stat-label">Occupancy</p>
+        <p class="stat-bookings"><%= room.bookings || 0 %> bookings</p>
+      </div>
+      <% }) %>
+    </div>
+
+    <!-- Calendar Grid -->
+    <div class="calendar-wrapper">
+      <div class="calendar-grid">
+        <!-- Days of week header -->
+        <div class="day-header">Sun</div>
+        <div class="day-header">Mon</div>
+        <div class="day-header">Tue</div>
+        <div class="day-header">Wed</div>
+        <div class="day-header">Thu</div>
+        <div class="day-header">Fri</div>
+        <div class="day-header">Sat</div>
+
+        <!-- Calendar days -->
+        <% calendarDays.forEach(day => { %>
+        <div class="calendar-day <%= day ? '' : 'empty' %>">
+          <% if (day) { %>
+          <div class="day-number"><%= day %></div>
+          <div class="day-bookings">
+            <% bookings.forEach(booking => { const checkIn = new
+            Date(booking.check_in); const checkOut = new
+            Date(booking.check_out); const currentDay = new Date(year, month -
+            1, day); if (checkIn <= currentDay && currentDay < checkOut) { %>
+            <div
+              class="booking-bar"
+              title="<%= booking.guest_name %> - Room <%= booking.room_number %>"
+            >
+              <%= booking.room_number %>
+            </div>
+            <% } }); %>
+          </div>
+          <% } %>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="calendar-legend">
+      <div class="legend-item">
+        <div class="legend-box booked"></div>
+        <span>Booked</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-box available"></div>
+        <span>Available</span>
+      </div>
+    </div>
+
+    <!-- Bookings Table for selected month -->
+    <div class="bookings-table-section">
+      <h2>Bookings for <%= monthName %></h2>
+      <table class="bookings-table">
+        <thead>
+          <tr>
+            <th>Room #</th>
+            <th>Guest Name</th>
+            <th>Check-in</th>
+            <th>Check-out</th>
+            <th>Duration</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% bookings.forEach(booking => { %>
+          <tr>
+            <td><strong><%= booking.room_number %></strong></td>
+            <td><%= booking.guest_name %></td>
+            <td><%= new Date(booking.check_in).toLocaleDateString() %></td>
+            <td><%= new Date(booking.check_out).toLocaleDateString() %></td>
+            <td>
+              <%= Math.ceil((new Date(booking.check_out) - new
+              Date(booking.check_in)) / (1000 * 60 * 60 * 24)) %> nights
+            </td>
+            <td><span class="status-badge">Confirmed</span></td>
+          </tr>
+          <% }) %> <% if (bookings.length === 0) { %>
+          <tr>
+            <td colspan="6" style="text-align: center; color: #9ca3af">
+              No bookings for <%= monthName %>
+            </td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <a href="/dashboard" class="action-btn">Back to Dashboard</a>
+      <a href="/bookings" class="action-btn">Manage Bookings</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .calendar-section {
+    padding: 40px 20px;
+    background: #f9fafb;
+    min-height: calc(100vh - 70px);
+  }
+
+  .calendar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .calendar-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .calendar-header h1 {
+    font-size: 36px;
+    margin: 0 0 10px 0;
+    color: #1f2937;
+  }
+
+  .calendar-header p {
+    font-size: 16px;
+    color: #6b7280;
+    margin: 0;
+  }
+
+  .month-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  .month-navigation h2 {
+    margin: 0;
+    font-size: 24px;
+    color: #1f2937;
+  }
+
+  .nav-btn {
+    padding: 10px 20px;
+    background: #3b82f6;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s;
+  }
+
+  .nav-btn:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+  }
+
+  .room-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+
+  .room-stat-card {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border-top: 3px solid #3b82f6;
+  }
+
+  .room-stat-card h4 {
+    margin: 0 0 8px 0;
+    color: #374151;
+    font-size: 14px;
+  }
+
+  .stat-value {
+    margin: 0 0 4px 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #3b82f6;
+  }
+
+  .stat-label {
+    margin: 0 0 6px 0;
+    font-size: 12px;
+    color: #9ca3af;
+    text-transform: uppercase;
+  }
+
+  .stat-bookings {
+    margin: 0;
+    font-size: 12px;
+    color: #6b7280;
+  }
+
+  .calendar-wrapper {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-bottom: 30px;
+    overflow-x: auto;
+  }
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    min-width: 600px;
+  }
+
+  .day-header {
+    background: #f3f4f6;
+    padding: 12px;
+    text-align: center;
+    font-weight: 600;
+    color: #374151;
+    border-radius: 6px;
+  }
+
+  .calendar-day {
+    background: #f9fafb;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px;
+    min-height: 100px;
+    position: relative;
+  }
+
+  .calendar-day.empty {
+    background: #ffffff;
+    border: none;
+  }
+
+  .day-number {
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  .day-bookings {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .booking-bar {
+    background: #3b82f6;
+    color: white;
+    padding: 4px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .booking-bar:hover {
+    background: #2563eb;
+  }
+
+  .calendar-legend {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+    justify-content: center;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .legend-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+  }
+
+  .legend-box.booked {
+    background: #3b82f6;
+  }
+
+  .legend-box.available {
+    background: #f9fafb;
+    border: 2px solid #e5e7eb;
+  }
+
+  .bookings-table-section {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-bottom: 30px;
+  }
+
+  .bookings-table-section h2 {
+    margin: 0 0 20px 0;
+    font-size: 20px;
+    color: #1f2937;
+  }
+
+  .bookings-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .bookings-table th {
+    background: #f3f4f6;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #374151;
+    border-bottom: 2px solid #e5e7eb;
+  }
+
+  .bookings-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #6b7280;
+  }
+
+  .bookings-table tr:hover {
+    background: #f9fafb;
+  }
+
+  .status-badge {
+    background: #d1fae5;
+    color: #065f46;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .quick-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+  }
+
+  .action-btn {
+    padding: 12px 30px;
+    background: #3b82f6;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s;
+  }
+
+  .action-btn:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 768px) {
+    .calendar-grid {
+      grid-template-columns: repeat(7, minmax(60px, 1fr));
+    }
+
+    .calendar-day {
+      min-height: 70px;
+      padding: 6px;
+    }
+
+    .day-number {
+      font-size: 12px;
+    }
+
+    .booking-bar {
+      font-size: 10px;
+    }
+  }
+</style>

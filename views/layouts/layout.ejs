@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel Management System - Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+
+  <body style="margin: 0; padding: 0">
+    <!-- Header -->
+    <%- include('./partials/header') %>
+
+    <div style="display: flex; padding-top: 70px">
+      <!-- Sidebar (role-based) -->
+      <% if (session?.user?.role === 'admin') { %> <%-
+      include('./partials/sidebar', { currentPage: currentPage || 'dashboard' })
+      %> <% } else if (session?.user?.role === 'guest') { %> <%-
+      include('./partials/client-sidebar', { currentPage: 'client-booking' }) %>
+      <% } %>
+
+      <!-- Main Content -->
+      <main
+        style="
+          flex: 1;
+          margin-left: 280px;
+          background: #f9fafb;
+          min-height: calc(100vh - 70px);
+        "
+      >
+        <%- body %>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <%- include('./partials/footer') %>
+  </body>
+</html>

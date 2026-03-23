@@ -1,0 +1,229 @@
+<section class="about-section">
+  <div class="container">
+    <div class="about-hero">
+      <h1>About Our Hotel</h1>
+      <p>Discover the story behind our premier hospitality service</p>
+    </div>
+
+    <div class="about-content">
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="card-icon">🏨</div>
+          <h3>Our Mission</h3>
+          <p>
+            To provide exceptional hospitality and unforgettable experiences to
+            every guest who walks through our doors.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <div class="card-icon">⭐</div>
+          <h3>Our Vision</h3>
+          <p>
+            To be the most trusted and beloved hotel destination, known for
+            excellence, innovation, and genuine care.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <div class="card-icon">🎯</div>
+          <h3>Our Values</h3>
+          <p>
+            Integrity, excellence, customer focus, and continuous improvement in
+            everything we do.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-story">
+        <div>
+          <h2>Our Story</h2>
+          <p>
+            Founded in 2015, our hotel has been a beacon of comfort and luxury
+            for thousands of satisfied guests. What started as a small boutique
+            establishment has grown into a premier hotel chain known for
+            exceptional service and attention to detail.
+          </p>
+
+          <p>
+            Our team of dedicated professionals works tirelessly to ensure every
+            moment of your stay is memorable. From our warm welcomes to our
+            attentive staff, we go above and beyond to exceed expectations.
+          </p>
+
+          <p>
+            With state-of-the-art facilities, modern amenities, and a commitment
+            to sustainability, we create spaces where guests feel at home while
+            enjoying world-class hospitality.
+          </p>
+        </div>
+        <img src="/images/hotel.jpg" alt="hotel image" />
+      </div>
+
+      <div class="about-stats">
+        <div class="stat-box">
+          <h3>50+</h3>
+          <p>Hotels Worldwide</p>
+        </div>
+        <div class="stat-box">
+          <h3>500K+</h3>
+          <p>Happy Guests</p>
+        </div>
+        <div class="stat-box">
+          <h3>2000+</h3>
+          <p>Professional Staff</p>
+        </div>
+        <div class="stat-box">
+          <h3>100%</h3>
+          <p>Satisfaction Rate</p>
+        </div>
+      </div>
+
+      <section class="cta-section" id="cta">
+        <h2>Ready to Transform Your Hotel Operations?</h2>
+        <p>
+          Join over 1000+ hotels already using HotelSys to streamline their
+          management.
+        </p>
+        <div class="cta-buttons">
+          <a href="/signup" class="cta-btn">Sign Up Free</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-section {
+    padding: 60px 20px;
+    background: linear-gradient(
+      135deg,
+      rgba(59, 130, 246, 0.05),
+      rgba(139, 92, 246, 0.05)
+    );
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .about-hero {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .about-hero h1 {
+    font-size: 48px;
+    margin: 0 0 15px 0;
+    color: var(--text-dark);
+  }
+
+  .about-hero p {
+    font-size: 18px;
+    color: var(--text-light);
+    margin: 0;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+  }
+
+  .about-card {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .about-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  }
+
+  .card-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+  }
+
+  .about-card h3 {
+    font-size: 22px;
+    margin: 0 0 12px 0;
+    color: var(--text-dark);
+  }
+
+  .about-card p {
+    color: var(--text-light);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .about-story {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: white;
+    padding: 50px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 60px;
+  }
+
+  .about-story img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+
+  .about-story h2 {
+    font-size: 32px;
+    margin: 0 0 25px 0;
+    color: var(--text-dark);
+  }
+
+  .about-story p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-light);
+    margin-bottom: 20px;
+  }
+
+  .about-story p:last-child {
+    margin-bottom: 0;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+  }
+
+  .stat-box {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-top: 4px solid var(--primary);
+  }
+
+  .stat-box h3 {
+    font-size: 36px;
+    margin: 0 0 10px 0;
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  .stat-box p {
+    font-size: 16px;
+    color: var(--text-light);
+    margin: 0;
+  }
+</style>

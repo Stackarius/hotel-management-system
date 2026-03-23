@@ -1,0 +1,66 @@
+<section style="padding: 30px">
+  <div class="page-header">
+    <h1>Dashboard</h1>
+    <p>Quick overview of your hotel operations</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3><%= stats.total_rooms %></h3>
+      <p>Total Rooms</p>
+    </div>
+
+    <div class="stat-card">
+      <h3><%= stats.booked_rooms %></h3>
+      <p>Booked Rooms</p>
+    </div>
+
+    <div class="stat-card">
+      <h3><%= stats.available_rooms %></h3>
+      <p>Available Rooms</p>
+    </div>
+
+    <div class="stat-card">
+      <h3><%= stats.total_guests %></h3>
+      <p>Total Guests</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>₦<%= parseFloat(stats.revenue || 0).toFixed(2) %></h3>
+      <p>Total Revenue</p>
+    </div>
+  </div>
+
+  <h2 style="margin: 32px 0 20px; color: var(--dark); font-size: 20px">
+    📅 Recent Bookings
+  </h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Guest Name</th>
+          <th>Room</th>
+          <th>Check-in</th>
+          <th>Check-out</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% recent.forEach(item => { %>
+        <tr>
+          <td><strong><%= item.name %></strong></td>
+          <td><%= item.room_number %></td>
+          <td><%= item.check_in %></td>
+          <td><%= item.check_out %></td>
+          <td>
+            <strong style="color: var(--success)"
+              >₦<%= item.total_amount %></strong
+            >
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>

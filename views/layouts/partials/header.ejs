@@ -1,0 +1,218 @@
+<header
+  style="
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+  "
+>
+  <div
+    style="
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    "
+  >
+    <!-- Logo -->
+    <a
+      href="/"
+      style="
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: #1f2937;
+        font-weight: 700;
+        font-size: 22px;
+      "
+    >
+      <span
+        style="
+          width: 40px;
+          height: 40px;
+          background: #3b82f6;
+          border-radius: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: white;
+          font-weight: 800;
+        "
+        >H</span
+      >
+      <span>HotelSys</span>
+    </a>
+
+    <!-- Navigation -->
+    <nav style="display: flex; gap: 30px; align-items: center">
+      <% if (!session || !session.user || session.user.role !== 'admin') { %>
+      <a
+        href="/"
+        style="
+          color: #374151;
+          text-decoration: none;
+          font-weight: 500;
+          transition: color 0.3s ease;
+        "
+        >Home</a
+      >
+      <a
+        href="/services"
+        style="
+          color: #374151;
+          text-decoration: none;
+          font-weight: 500;
+          transition: color 0.3s ease;
+        "
+        >Services</a
+      >
+      <a
+        href="/about"
+        style="
+          color: #374151;
+          text-decoration: none;
+          font-weight: 500;
+          transition: color 0.3s ease;
+        "
+        >About</a
+      >
+      <a
+        href="/contact"
+        style="
+          color: #374151;
+          text-decoration: none;
+          font-weight: 500;
+          transition: color 0.3s ease;
+        "
+        >Contact</a
+      >
+      <% if (typeof session !== 'undefined' && session.user && session.user.role
+      !== 'admin') { %>
+      <a
+        href="/client-booking"
+        style="
+          color: #374151;
+          text-decoration: none;
+          font-weight: 500;
+          transition: color 0.3s ease;
+        "
+        >Book Now</a
+      >
+      <% } %> <% } %> <% if (typeof session !== 'undefined' && session.user &&
+      session.user.role === 'admin') { %>
+      <a
+        href="/rooms"
+        style="
+          color: #374151;
+          text-decoration: none;
+          font-weight: 500;
+          transition: color 0.3s ease;
+        "
+        >Rooms</a
+      >
+
+      <a
+        href="/bookings"
+        style="
+          color: #374151;
+          text-decoration: none;
+          font-weight: 500;
+          transition: color 0.3s ease;
+        "
+        >Bookings</a
+      >
+      <% } %>
+    </nav>
+
+    <!-- User Menu -->
+    <div style="display: flex; align-items: center; gap: 16px">
+      <% if (typeof session !== 'undefined' && session.user) { %>
+      <!-- Logged In Menu -->
+      <div style="display: flex; align-items: center; gap: 12px">
+        <div style="text-align: right">
+          <p
+            style="margin: 0; font-weight: 600; color: #1f2937; font-size: 14px"
+          >
+            <%= session.user.name %>
+          </p>
+          <p
+            style="
+              margin: 0;
+              font-size: 12px;
+              color: #6b7280;
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+            "
+          >
+            <%= session.user.role %>
+          </p>
+        </div>
+        <div style="width: 1px; height: 30px; background: #e5e7eb"></div>
+        <div style="display: flex; flex-direction: row; gap: 8px">
+          <a
+            href="/auth/profile"
+            style="
+              display: block;
+              padding: 8px 16px;
+              color: #3b82f6;
+              text-decoration: none;
+              font-weight: 500;
+              border-radius: 6px;
+              transition: all 0.3s ease;
+            "
+            >Profile</a
+          >
+          <a
+            href="/auth/logout"
+            style="
+              display: block;
+              padding: 8px 16px;
+              background: #ef4444;
+              color: white;
+              text-decoration: none;
+              font-weight: 500;
+              border-radius: 6px;
+              text-align: center;
+              transition: all 0.3s ease;
+            "
+            >Logout</a
+          >
+        </div>
+      </div>
+      <% } else { %>
+      <!-- Not Logged In Menu -->
+      <a
+        href="/auth/login"
+        style="
+          color: #3b82f6;
+          text-decoration: none;
+          font-weight: 600;
+          transition: color 0.3s ease;
+        "
+        >Login</a
+      >
+      <a
+        href="/auth/register"
+        style="
+          background: #3b82f6;
+          color: white;
+          padding: 10px 20px;
+          border-radius: 8px;
+          font-weight: 600;
+          text-decoration: none;
+          cursor: pointer;
+          transition: all 0.3s ease;
+        "
+        >Register</a
+      >
+      <% } %>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,43 @@
+<section
+  class="error-section"
+  style="
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  "
+>
+  <div style="text-align: center; padding: 40px">
+    <h1
+      style="
+        font-size: 96px;
+        margin: 0;
+        color: var(--danger);
+        font-weight: bold;
+      "
+    >
+      403
+    </h1>
+    <h2 style="font-size: 32px; margin: 20px 0; color: var(--text-dark)">
+      Access Denied
+    </h2>
+    <p style="font-size: 18px; color: var(--text-light); margin-bottom: 30px">
+      <%= message || "You don't have permission to access this resource." %>
+    </p>
+    <a
+      href="/"
+      class="btn"
+      style="
+        display: inline-block;
+        padding: 12px 30px;
+        background: var(--primary);
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 500;
+      "
+    >
+      Back to Home
+    </a>
+  </div>
+</section>

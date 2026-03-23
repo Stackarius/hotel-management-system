@@ -1,0 +1,99 @@
+<section style="padding: 30px">
+  <div class="page-header" style="margin-top: 50px">
+    <h1>Booking Management</h1>
+    <p>Manage all hotel bookings</p>
+  </div>
+
+  <div class="card">
+    <h3
+      style="
+        margin-top: 0;
+        color: var(--dark);
+        font-size: 18px;
+        margin-bottom: 20px;
+      "
+    >
+      ➕ Create New Booking
+    </h3>
+    <form action="/bookings/create" method="POST">
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 16px;
+        "
+      >
+        <div class="form-group">
+          <label for="guest">Guest</label>
+          <select name="guest_id" id="guest" required>
+            <option value="">-- Select Guest --</option>
+            <% guests.forEach(g => { %>
+            <option value="<%= g.id %>"><%= g.name %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="room">Room</label>
+          <select name="room_id" id="room" required>
+            <option value="">-- Select Room --</option>
+            <% rooms.forEach(r => { %>
+            <option value="<%= r.id %>">
+              <%= r.room_number %> - <%= r.type %>
+            </option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="checkin">Check-in Date</label>
+          <input type="date" name="checkin_date" id="checkin" required />
+        </div>
+
+        <div class="form-group">
+          <label for="checkout">Check-out Date</label>
+          <input type="date" name="checkout_date" id="checkout" required />
+        </div>
+
+        <div class="form-group" style="display: flex; align-items: flex-end">
+          <button type="submit" style="width: 100%">Create Booking</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <h2 style="margin: 32px 0 20px; color: var(--dark); font-size: 20px">
+    📋 Bookings List
+  </h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Booking ID</th>
+          <th>Guest</th>
+          <th>Room</th>
+          <th>Check-in</th>
+          <th>Check-out</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% bookings.forEach(b => { %>
+        <tr>
+          <td><strong>#<%= b.id %></strong></td>
+          <td><%= b.guest_name %></td>
+          <td><strong><%= b.room_number %></strong></td>
+          <td>
+            <%= b.check_in ? new Date(b.check_in).toISOString().slice(0,10) :
+            'N/A' %>
+          </td>
+          <td>
+            <%= b.check_out ? new Date(b.check_out).toISOString().slice(0,10) :
+            'N/A' %>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
