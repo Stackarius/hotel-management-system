@@ -446,7 +446,7 @@ tbody tr:hover {
 
 /* cta */
 .cta-section {
-  background: url("/images/image1.jpg"),
+  background: url("/images/image1.webp"),
     linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
 
   padding: 80px 40px;
