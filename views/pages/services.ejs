@@ -1,0 +1,235 @@
+<section class="services-section">
+  <div class="container">
+    <div class="services-hero" style="padding-block: 30px">
+      <h1>Our Services</h1>
+      <p>Premium amenities and services tailored for your comfort</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <img src="/images/image2.jpg" loading="lazy" alt="room" />
+        </div>
+        <h3>Comfortable Rooms</h3>
+        <p>
+          Spacious, well-appointed rooms with premium bedding, modern amenities,
+          and stunning views.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <img src="/images/cuisinne.jpg" loading="lazy" alt="room" />
+        </div>
+        <h3>Fine Dining</h3>
+        <p>
+          World-class restaurants and cafes offering international cuisine and
+          local delicacies.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <img src="/images/swimming.jpg" loading="lazy" alt="room" />
+        </div>
+        <h3>Swimming Pool</h3>
+        <p>
+          Olympic-sized pools with heated water, perfect for relaxation and
+          recreation.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <img src="/images/gym.jpg" loading="lazy" alt="room" />
+        </div>
+        <h3>Fitness Center</h3>
+        <p>
+          State-of-the-art gym equipment and personal training sessions
+          available 24/7.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <img src="/images/grocery.jpg" loading="lazy" alt="room" />
+        </div>
+        <h3>Shopping</h3>
+        <p>
+          Boutique shops and gift stores offering souvenirs and luxury items.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <img
+            src="/images/security_illustration.png"
+            loading="lazy"
+            alt="room"
+          />
+        </div>
+        <h3>Security</h3>
+        <p>
+          24/7 security services and safety measures to ensure guest comfort.
+        </p>
+      </div>
+    </div>
+
+    <div class="special-services">
+      <h2>Special Services</h2>
+      <div class="special-grid">
+        <div class="special-card">
+          <h4>Wedding & Events</h4>
+          <p>
+            Dream wedding packages and event hosting with dedicated planning
+            team.
+          </p>
+        </div>
+        <div class="special-card">
+          <h4>Corporate Groups</h4>
+          <p>Customized group accommodation and meeting arrangements.</p>
+        </div>
+        <div class="special-card">
+          <h4>Long-term Stays</h4>
+          <p>Discounted rates and apartment-style rooms for extended stays.</p>
+        </div>
+        <div class="special-card">
+          <h4>Loyalty Program</h4>
+          <p>
+            Earn points with every stay and enjoy exclusive member benefits.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-section {
+    padding: 60px 20px;
+    background: linear-gradient(
+      135deg,
+      rgba(59, 130, 246, 0.05),
+      rgba(139, 92, 246, 0.05)
+    );
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .services-hero {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .services-hero h1 {
+    font-size: 48px;
+    margin: 0 0 15px 0;
+    color: var(--text-dark);
+  }
+
+  .services-hero p {
+    font-size: 18px;
+    color: var(--text-light);
+    margin: 0;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 80px;
+  }
+
+  .service-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: all 0.3s ease;
+    overflow: hidden;
+  }
+
+  .service-icon {
+    overflow: hidden;
+    height: 200px;
+  }
+
+  .service-card img {
+    width: 100%;
+  }
+
+  .service-card h3 {
+    font-size: 22px;
+    margin: 0 0 12px 0;
+    color: var(--text-dark);
+  }
+
+  .service-card p {
+    color: var(--text-light);
+    line-height: 1.6;
+    margin: 0;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+
+  .special-services {
+    background: white;
+    padding: 60px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  }
+
+  .special-services h2 {
+    font-size: 36px;
+    margin: 0 0 40px 0;
+    color: var(--text-dark);
+    text-align: center;
+  }
+
+  .special-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+
+  .special-card {
+    padding: 30px;
+    background: linear-gradient(
+      135deg,
+      rgba(59, 130, 246, 0.05),
+      rgba(139, 92, 246, 0.05)
+    );
+    border-radius: 8px;
+    border-left: 4px solid var(--primary);
+  }
+
+  .special-card h4 {
+    font-size: 18px;
+    margin: 0 0 12px 0;
+    color: var(--primary);
+  }
+
+  .special-card p {
+    color: var(--text-light);
+    margin: 0;
+    line-height: 1.6;
+    font-size: 14px;
+  }
+
+  @media (max-width: 768px) {
+    .services-hero h1 {
+      font-size: 32px;
+    }
+
+    .special-services {
+      padding: 30px;
+    }
+
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
